@@ -16,20 +16,56 @@
 
 namespace customfield_url\privacy;
 
+use core_customfield\data_controller;
+use core_customfield\privacy\customfield_provider;
+use core_privacy\local\request\writer;
+
 /**
- * Privacy provider: no personal data stored.
+ * Privacy: values live in core_customfield; this exports them the way the type shows them.
  *
  * @package    customfield_url
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\null_provider {
+class provider implements \core_privacy\local\metadata\null_provider, customfield_provider {
     /**
-     * Why no data is stored.
+     * Why the plugin stores nothing of its own.
      *
      * @return string
      */
     public static function get_reason(): string {
         return 'privacy:metadata';
+    }
+
+    /**
+     * Export one value.
+     *
+     * @param data_controller $data
+     * @param \stdClass $exportdata
+     * @param array $subcontext
+     */
+    public static function export_customfield_data(data_controller $data, \stdClass $exportdata, array $subcontext) {
+        $exportdata->{$data->datafield()} = $data->get_value();
+        writer::with_context($data->get_context())->export_data($subcontext, $exportdata);
+    }
+
+    /**
+     * Nothing extra to delete: core removes the data rows.
+     *
+     * @param string $dataidstest
+     * @param array $params
+     * @param array $contextids
+     */
+    public static function before_delete_data(string $dataidstest, array $params, array $contextids) {
+    }
+
+    /**
+     * Nothing extra to delete: core removes the field rows.
+     *
+     * @param string $fieldidstest
+     * @param array $params
+     * @param array $contextids
+     */
+    public static function before_delete_fields(string $fieldidstest, array $params, array $contextids) {
     }
 }
