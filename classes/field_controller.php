@@ -25,7 +25,7 @@ namespace customfield_url;
  */
 class field_controller extends \core_customfield\field_controller {
     /** @var string Plugin type. */
-    const TYPE = 'url';
+    public const TYPE = 'url';
 
     /**
      * Add the type's settings to the field form.

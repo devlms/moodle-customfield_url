@@ -16,6 +16,8 @@
 
 namespace customfield_url;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\customfield_url\data_controller::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\customfield_url\field_controller::class)]
 /**
  * Tests for the link course custom field.
  *
